@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
+  --color-primary: #166534;
+  --color-primary-mid: #16a34a;
+  --color-accent: #bef264;
+  --color-accent-dark: #84cc16;
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-text: #0f172a;
+  --color-muted: #64748b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif !important;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* Force Poppins everywhere */
+*,
+input,
+button,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* ---- Scrollbar Global & Custom ---- */
+::-webkit-scrollbar,
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track,
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb,
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover,
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #16a34a;
+}
+
+/* Sembunyikan panah/tombol pada scrollbar agar lebih minimalis */
+::-webkit-scrollbar-button,
+.custom-scrollbar::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* ---- COINEST Sidebar Active Pill ---- */
+.nav-active {
+  background-color: #bef264 !important;
+  color: #14532d !important;
+  font-weight: 700;
+}
+
+/* ---- Animations ---- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.4s ease both;
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.shake {
+  animation: shake 0.35s ease-in-out;
+}
+
+/* ---- Drag ---- */
+.drag-over {
+  outline: 2px dashed #16a34a !important;
+  background-color: rgba(190, 242, 100, 0.15) !important;
+}
+
+/* ---- Print ---- */
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+
+  .print-hidden,
+  header,
+  aside,
+  nav {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+  }
+}

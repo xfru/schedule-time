@@ -1,0 +1,66 @@
+﻿               {/* Right Column */}
+               <div className="w-full xl:w-[320px] space-y-6 shrink-0">
+                  {/* Pie Chart Section */}
+                  <div className="bg-white border border-slate-100 p-6 rounded-[1.5rem] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.02)]">
+                    <div className="flex justify-between items-center mb-6">
+                      <h3 className="font-bold text-slate-800 text-lg">Statistik</h3>
+                      <button className="text-slate-400 hover:text-slate-600"><Settings size={14}/></button>
+                    </div>
+                    <div className="flex justify-between items-center text-xs font-bold mb-6 border-b border-slate-100 pb-3">
+                       <span className="text-slate-500">Mata Pelajaran</span>
+                       <span className="text-emerald-600 border-b-2 border-emerald-600 pb-3 -mb-3.5">Total: {subjects.length}</span>
+                    </div>
+                    <div className="h-[180px] w-full relative">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                          <Pie data={subjectComposition} cx="50%" cy="50%" innerRadius={60} outerRadius={85} paddingAngle={2} dataKey="value" stroke="none">
+                            {subjectComposition.map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={['#059669', '#bef264'][index % 2]} />
+                            ))}
+                          </Pie>
+                          <RechartsTooltip contentStyle={{borderRadius: '1rem', border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', fontWeight: 'bold'}} />
+                        </PieChart>
+                      </ResponsiveContainer>
+                      <div className="absolute inset-0 flex items-center justify-center flex-col pointer-events-none mt-2">
+                        <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Total</span>
+                        <span className="text-2xl font-black text-slate-800">{subjects.length}</span>
+                      </div>
+                    </div>
+                    <div className="space-y-4 mt-8">
+                       {subjectComposition.map((entry, idx) => (
+                         <div key={entry.name} className="flex items-center justify-between text-xs font-bold">
+                           <div className="flex items-center gap-3 text-slate-600">
+                             <span className="w-4 h-4 rounded-md" style={{backgroundColor: ['#059669', '#bef264'][idx]}}></span>
+                             {entry.name}
+                           </div>
+                           <span className="text-slate-800">{entry.value} Mapel</span>
+                         </div>
+                       ))}
+                    </div>
+                  </div>
+
+                  {/* Recent Activity Dummy */}
+                  <div className="bg-white border border-slate-100 p-6 rounded-[1.5rem] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.02)]">
+                    <div className="flex justify-between items-center mb-6">
+                      <h3 className="font-bold text-slate-800 text-lg">Aktivitas Terkini</h3>
+                      <button className="text-slate-400 hover:text-slate-600"><Settings size={14}/></button>
+                    </div>
+                    <div className="space-y-6">
+                       <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Hari Ini</div>
+                       {[
+                         { u: 'Sistem', a: 'Pembaruan data guru', t: '16:05', c: 'bg-[#bef264] text-emerald-900', i: Users },
+                         { u: 'Admin', a: 'Mengubah jam pelajaran', t: '13:05', c: 'bg-emerald-100 text-emerald-700', i: Clock },
+                         { u: 'Auto-Gen', a: 'Jadwal berhasil dibuat', t: '02:05', c: 'bg-slate-100 text-slate-700', i: Settings }
+                       ].map((act, i) => (
+                         <div key={i} className="flex gap-4 items-start">
+                           <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-xs font-bold ${act.c}`}><act.i size={16}/></div>
+                           <div>
+                             <p className="text-xs text-slate-800 font-bold leading-relaxed mb-0.5">{act.u} <span className="text-slate-500 font-medium">{act.a}</span></p>
+                             <p className="text-[10px] text-slate-400 font-medium">{act.t}</p>
+                           </div>
+                         </div>
+                       ))}
+                    </div>
+                  </div>
+               </div>
+            </div>
